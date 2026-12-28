@@ -2193,7 +2193,9 @@ a.contact-btn:hover {
 
 .bento-stl .box.stl-sketches { --img-h: 150%; --img-y: -95px; }
 .bento-stl .box.stl-icons    { --img-y: -20px; }
-.bento-stl .box.stl-giftbox  { --img-w: 156%; --img-h: 171%; --img-y: -255px; height: 820px; }
+/* Sized by height (contain) so it never zooms in on wide screens; black fills the sides */
+.bento-stl .box.stl-giftbox  { --img-w: 160%; --img-h: 1270px; --img-y: -190px; height: 820px; background: #000; }
+.bento-stl .box.stl-giftbox .parallax-img { object-fit: contain; }
 
 @media (max-width: 1300px) {
     .bento-stl .box.stl-sketches,
