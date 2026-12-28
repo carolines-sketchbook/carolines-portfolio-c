@@ -2258,7 +2258,7 @@ a.contact-btn:hover {
 /* Corner glows over the animation. Screen blend adds light without dimming the gold lines */
 .bento-stl .box.stl-animation::before {
     --glow-out: max(-6vw, -90px);     /* up / down past the corner */
-    --glow-side: max(-7.75vw, -115px); /* right / left past the corner */
+    --glow-side: max(-11.5vw, -170px); /* right / left past the corner */
     content: "";
     position: absolute;
     inset: 0;
