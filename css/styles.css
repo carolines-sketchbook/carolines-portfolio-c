@@ -2269,3 +2269,20 @@ a.contact-btn:hover {
         url("../assets/images/Project5/Rect_bot_L.png") left var(--glow-side) bottom var(--glow-out) / 100% 100% no-repeat;
     mix-blend-mode: screen;
 }
+
+/* 1px outline that is light grey at the top right and bottom left corners and
+   fades out along the edges. The mask keeps only the 1px ring. */
+.corner-outline {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 100% 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%),
+        radial-gradient(circle at 0 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
