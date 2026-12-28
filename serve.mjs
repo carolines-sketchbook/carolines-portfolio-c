@@ -15,7 +15,8 @@ const mime = {
 };
 
 createServer(async (req, res) => {
-  const urlPath = req.url.split('?')[0];
+  let urlPath = req.url.split('?')[0];
+  try { urlPath = decodeURIComponent(urlPath); } catch {}
   let filePath = join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
   const contentType = mime[extname(filePath)] || 'application/octet-stream';
   try {
