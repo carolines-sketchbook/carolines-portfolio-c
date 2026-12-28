@@ -2277,6 +2277,7 @@ a.contact-btn:hover {
     background:
         radial-gradient(ellipse 145% 64% at 0 0, rgba(210, 210, 210, 0.28), rgba(210, 210, 210, 0)),
         radial-gradient(ellipse 50% 40% at 100% 0, rgba(210, 210, 210, 0.18), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 45% 40% at 0 100%, rgba(210, 210, 210, 0.11), rgba(210, 210, 210, 0)),
         radial-gradient(ellipse 155% 64% at 100% 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0));
 }
 
