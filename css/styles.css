@@ -2255,21 +2255,6 @@ a.contact-btn:hover {
     .bento-stl .box.stl-website .parallax-img { animation: none; transform: none !important; }
 }
 
-/* Corner glows over the animation. Screen blend adds light without dimming the gold lines */
-.bento-stl .box.stl-animation::before {
-    --glow-out: max(-6vw, -90px);     /* up / down past the corner */
-    --glow-side: max(-16vw, -235px); /* right / left past the corner */
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-        url("../assets/images/Project5/Rect_top_R.png") right calc(var(--glow-side) * 1.25) top calc(var(--glow-out) * 1.25) / 100% 100% no-repeat,
-        url("../assets/images/Project5/Rect_bot_L.png") left var(--glow-side) bottom var(--glow-out) / 100% 100% no-repeat;
-    mix-blend-mode: screen;
-}
-
 /* 1px outline that is light grey at the top right and bottom left corners and
    fades out along the edges. The mask keeps only the 1px ring. */
 .corner-outline {
@@ -2293,7 +2278,9 @@ a.contact-btn:hover {
         radial-gradient(circle at 100% 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%);
 }
 
-/* The animation box is narrower here, so the glow moves less to stay visible */
-@media (min-width: 681px) and (max-width: 1100px) {
-    .bento-stl .box.stl-animation::before { --glow-side: -13.5vw; }
+/* Animation box: the top right line reaches further along the top edge */
+.stl-animation .corner-outline {
+    background:
+        radial-gradient(ellipse 90% 75% at 100% 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0)),
+        radial-gradient(circle at 0 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%);
 }
