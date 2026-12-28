@@ -2285,7 +2285,7 @@ a.contact-btn:hover {
    and a soft bottom left line that runs across to the bottom right corner */
 .stl-animation .corner-outline {
     background:
-        radial-gradient(ellipse 110% 75% at 100% 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 110% 75% at 100% 0, rgba(210, 210, 210, 0.55), rgba(210, 210, 210, 0)),
         radial-gradient(ellipse 35% 35% at 0 0, rgba(210, 210, 210, 0.15), rgba(210, 210, 210, 0)),
         radial-gradient(ellipse 130% 60% at 0 100%, rgba(210, 210, 210, 0.26), rgba(210, 210, 210, 0));
 }
