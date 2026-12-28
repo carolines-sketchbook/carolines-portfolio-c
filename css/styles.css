@@ -2265,7 +2265,7 @@ a.contact-btn:hover {
     z-index: 1;
     pointer-events: none;
     background:
-        url("../assets/images/Project5/Rect_top_R.png") right var(--glow-side) top var(--glow-out) / 100% 100% no-repeat,
+        url("../assets/images/Project5/Rect_top_R.png") right calc(var(--glow-side) * 1.25) top calc(var(--glow-out) * 1.25) / 100% 100% no-repeat,
         url("../assets/images/Project5/Rect_bot_L.png") left var(--glow-side) bottom var(--glow-out) / 100% 100% no-repeat;
     mix-blend-mode: screen;
 }
