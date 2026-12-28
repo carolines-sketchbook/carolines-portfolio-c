@@ -2257,13 +2257,14 @@ a.contact-btn:hover {
 
 /* Corner glows over the animation. Screen blend adds light without dimming the gold lines */
 .bento-stl .box.stl-animation::before {
+    --glow-out: max(-6vw, -90px); /* pushes each glow out past its corner */
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
     background:
-        url("../assets/images/Project5/Rect_top_R.png") top right / 100% 100% no-repeat,
-        url("../assets/images/Project5/Rect_bot_L.png") bottom left / 100% 100% no-repeat;
+        url("../assets/images/Project5/Rect_top_R.png") right var(--glow-out) top var(--glow-out) / 100% 100% no-repeat,
+        url("../assets/images/Project5/Rect_bot_L.png") left var(--glow-out) bottom var(--glow-out) / 100% 100% no-repeat;
     mix-blend-mode: screen;
 }
