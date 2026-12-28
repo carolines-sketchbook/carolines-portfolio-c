@@ -86,7 +86,10 @@ document.addEventListener('DOMContentLoaded', function () {
         pageDrag = null;
         pageView.classList.remove('is-grabbing');
         page.style.display = 'none';
-        if (pageOpener) pageOpener.focus({ preventScroll: true });
+        if (pageOpener) {
+            pageOpener.focus({ preventScroll: true });
+            pageOpener.dispatchEvent(new CustomEvent('website-close'));
+        }
         pageOpener = null;
     };
     const glidePage = speed => {
@@ -144,8 +147,10 @@ document.addEventListener('DOMContentLoaded', function () {
         // Draggable box: website-scroll.js decides what counts as a click
         const dragBox = img.closest('.stl-website');
         if (dragBox) {
-            dragBox.addEventListener('website-open', () => {
-                if (isDesktop()) openPage(img.src, img.alt, dragBox);
+            dragBox.addEventListener('website-open', e => {
+                if (!isDesktop()) return;
+                e.preventDefault();   // tells website-scroll.js it opened, so it stays paused
+                openPage(img.src, img.alt, dragBox);
             });
             return;
         }

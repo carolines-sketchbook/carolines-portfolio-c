@@ -95,7 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
         glideFrame = requestAnimationFrame(step);
     };
 
-    const open = () => box.dispatchEvent(new CustomEvent('website-open'));   // handled in lightbox.js
+    // Opening is handled in lightbox.js. The box stays paused until the large view is closed.
+    const open = () => {
+        const opened = !box.dispatchEvent(new CustomEvent('website-open', { cancelable: true }));
+        if (opened) pause();
+    };
+    box.addEventListener('website-close', waitThenResume);
 
     // Press, hold and drag
     let press = null, holdTimer;

@@ -2156,8 +2156,8 @@ a.contact-btn:hover {
 /* Tall page viewer (website design): opens wide and scrolls inside */
 #lightbox-page {
     position: relative;
-    width: min(900px, 84vw);
-    height: 90vh;
+    width: min(1100px, 84vw);
+    height: 94vh;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 16px 64px rgba(0, 0, 0, 0.7);
