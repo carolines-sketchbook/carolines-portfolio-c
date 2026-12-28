@@ -2257,6 +2257,37 @@ a.contact-btn:hover {
     .bento-stl .box.stl-website .parallax-img { animation: none; transform: none !important; }
 }
 
+/* Decorative scroll bar: the thumb uses the same timing as the page scroll above,
+   so the two always move together */
+.stl-scrollbar {
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    right: 7px;
+    width: 4px;
+    z-index: 2;
+    pointer-events: none;
+}
+.stl-scrollbar span {
+    display: block;
+    height: 18%;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.25);
+    animation: stl-thumb-scroll 30s linear infinite alternate paused;
+}
+.stl-website.reveal--visible .stl-scrollbar span { animation-play-state: running; }
+@keyframes stl-thumb-scroll {
+    0%        { transform: translateY(0); }
+    5%        { transform: translateY(0); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+    13%       { transform: translateY(calc((var(--view-h, 700px) - 36px - 100%) * 0.04878)); animation-timing-function: linear; }
+    87%       { transform: translateY(calc((var(--view-h, 700px) - 36px - 100%) * 0.95122)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+    95%, 100% { transform: translateY(calc(var(--view-h, 700px) - 36px - 100%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stl-scrollbar { display: none; }
+}
+
 /* 1px outline that is light grey at the top right and bottom left corners and
    fades out along the edges. The mask keeps only the 1px ring. */
 .corner-outline {
