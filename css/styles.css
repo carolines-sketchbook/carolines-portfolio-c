@@ -2239,15 +2239,20 @@ a.contact-btn:hover {
 .bento-stl .box.stl-website .parallax-img {
     height: auto;
     top: 0;
-    animation: stl-page-scroll 18s ease-in-out infinite alternate paused;
+    animation: stl-page-scroll 30s linear infinite alternate paused;
 }
 .bento-stl .box.stl-website.reveal--visible .parallax-img { animation-play-state: running; }
 @media (hover: hover) and (pointer: fine) {
     .bento-stl .box.stl-website:hover .parallax-img { animation-play-state: paused; }
 }
 @keyframes stl-page-scroll {
-    0%, 8%    { transform: translateY(0); }
-    92%, 100% { transform: translateY(calc(var(--view-h, 700px) - 100%)); }
+    /* Rest, ease in, hold one constant speed, ease out, rest.
+       The curves and the 4.878% stops are matched so speed never jumps. */
+    0%        { transform: translateY(0); }
+    5%        { transform: translateY(0); animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333); }
+    13%       { transform: translateY(calc((var(--view-h, 700px) - 100%) * 0.04878)); animation-timing-function: linear; }
+    87%       { transform: translateY(calc((var(--view-h, 700px) - 100%) * 0.95122)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
+    95%, 100% { transform: translateY(calc(var(--view-h, 700px) - 100%)); }
 }
 @media (prefers-reduced-motion: reduce) {
     .bento-stl .box.stl-website .parallax-img { animation: none; transform: none !important; }
