@@ -2166,7 +2166,7 @@ a.contact-btn:hover {
 
     
 /* ST. LAURENCE BENTO
-   Boxes use --h for height; --img-h / --img-w / --img-y control the crop */
+   --img-h / --img-w / --img-y control the crop */
 .bento-stl .box[class*="stl-"] {
     --img-w: 100%;
     --img-h: 120%;
@@ -2181,48 +2181,54 @@ a.contact-btn:hover {
     top: var(--img-y);
     max-width: none;
 }
-.bento-stl .stl-sketches  { grid-column: 1 / span 7;  grid-row: 2 / span 2; }
-.bento-stl .stl-animation { grid-column: 8 / span 5;  grid-row: 2 / span 2; }
-.bento-stl .stl-draft     { grid-column: 1 / span 4;  grid-row: 4; }
-.bento-stl .stl-pin       { grid-column: 1 / span 4;  grid-row: 5; }
-.bento-stl .stl-final     { grid-column: 5 / span 8;  grid-row: 4 / span 2; }
-.bento-stl .stl-giftbox   { grid-column: 1 / span 12; grid-row: 6; }
-.bento-stl .stl-laptop    { grid-column: 1 / span 8;  grid-row: 7; }
-.bento-stl .stl-website   { grid-column: 9 / span 4;  grid-row: 7; }
+.bento-stl .stl-sketches  { grid-column: 1 / span 7;  grid-row: 2; }
+.bento-stl .stl-icons     { grid-column: 8 / span 5;  grid-row: 2; }
+.bento-stl .stl-pin       { grid-column: 1 / span 5;  grid-row: 3; }
+.bento-stl .stl-animation { grid-column: 6 / span 7;  grid-row: 3; }
+.bento-stl .stl-giftbox   { grid-column: 1 / span 12; grid-row: 4; }
+.bento-stl .stl-laptop    { grid-column: 1 / span 8;  grid-row: 5; }
+.bento-stl .stl-website   { grid-column: 9 / span 4;  grid-row: 5; }
 .bento-stl .box-project-7,
-.bento-stl .box-project-8 { grid-row: 8; }
+.bento-stl .box-project-8 { grid-row: 6; }
 
 .bento-stl .box.stl-sketches { --img-h: 150%; --img-y: -95px; }
-.bento-stl .box.stl-draft    { --img-w: 140%; --img-h: 140%; height: 340px; }
-.bento-stl .box.stl-pin      { --img-h: 140%; height: 340px; }
-.bento-stl .box.stl-final    { --img-w: 130%; --img-y: -20px; height: calc(680px + 1.2rem); }
-.bento-stl .box.stl-giftbox  { --img-w: 110%; height: 620px; }
+.bento-stl .box.stl-icons    { --img-y: -20px; }
+.bento-stl .box.stl-giftbox  { --img-h: 118%; --img-y: -34px; height: 820px; }
 
+@media (max-width: 1300px) {
+    .bento-stl .box.stl-sketches,
+    .bento-stl .box.stl-icons,
+    .bento-stl .box.stl-pin,
+    .bento-stl .box.stl-animation { height: 580px; }
+    .bento-stl .box.stl-sketches  { --img-h: 135%; --img-y: -60px; }
+    /* Show the whole mockup, uncropped, with no parallax */
+    .bento-stl .box.stl-giftbox   { --img-h: 100%; --img-y: 0; height: auto; aspect-ratio: 3 / 2; }
+    .bento-stl .box.stl-giftbox .parallax-img { transform: none !important; }
+}
 @media (max-width: 1100px) {
-    .bento-stl .stl-sketches  { grid-column: 1 / span 6; grid-row: 2; }
-    .bento-stl .stl-animation { grid-column: 1 / span 6; grid-row: 3; }
-    .bento-stl .stl-draft     { grid-column: 1 / span 3; grid-row: 4; }
-    .bento-stl .stl-pin       { grid-column: 4 / span 3; grid-row: 4; }
-    .bento-stl .stl-final     { grid-column: 1 / span 6; grid-row: 5; }
-    .bento-stl .stl-giftbox   { grid-column: 1 / span 6; grid-row: 6; }
-    .bento-stl .stl-laptop    { grid-column: 1 / span 4; grid-row: 7; }
-    .bento-stl .stl-website   { grid-column: 5 / span 2; grid-row: 7; }
-    .bento-stl .box.stl-animation,
-    .bento-stl .box.stl-final,
-    .bento-stl .box.stl-giftbox { height: 520px; }
+    .bento-stl .stl-sketches  { grid-column: 1 / span 6; }
+    .bento-stl .stl-icons     { grid-column: 1 / span 6; grid-row: 3; }
+    .bento-stl .stl-pin       { grid-column: 1 / span 3; grid-row: 4; }
+    .bento-stl .stl-animation { grid-column: 4 / span 3; grid-row: 4; }
+    .bento-stl .stl-giftbox   { grid-column: 1 / span 6; grid-row: 5; }
+    .bento-stl .stl-laptop    { grid-column: 1 / span 4; grid-row: 6; }
+    .bento-stl .stl-website   { grid-column: 5 / span 2; grid-row: 6; }
+    .bento-stl .box-project-7,
+    .bento-stl .box-project-8 { grid-row: 7; }
+    .bento-stl .box.stl-icons     { --img-w: 130%; height: 520px; }
+    .bento-stl .box.stl-pin,
+    .bento-stl .box.stl-animation { --img-h: 130%; height: 420px; }
     .bento-stl .box.stl-laptop,
-    .bento-stl .box.stl-website { height: 600px; }
+    .bento-stl .box.stl-website   { height: 600px; }
 }
 @media (max-width: 680px) {
     .bento-stl .box[class*="stl-"] { grid-column: 1 / span 6; grid-row: auto; }
     .bento-stl .box-project-7,
     .bento-stl .box-project-8 { grid-row: auto; }
     .bento-stl .box.stl-sketches  { --img-w: 125%; --img-h: 140%; --img-y: -40px; height: 340px; }
-    .bento-stl .box.stl-animation { --img-h: 140%; height: 380px; }
-    .bento-stl .box.stl-draft,
+    .bento-stl .box.stl-icons     { --img-w: 160%; --img-h: 140%; --img-y: -40px; height: 340px; }
     .bento-stl .box.stl-pin       { --img-h: 150%; height: 300px; }
-    .bento-stl .box.stl-final     { --img-w: 160%; --img-h: 140%; --img-y: -40px; height: 340px; }
-    .bento-stl .box.stl-giftbox   { --img-w: 150%; --img-h: 140%; height: 320px; }
+    .bento-stl .box.stl-animation { --img-h: 140%; height: 380px; }
     .bento-stl .box.stl-laptop    { --img-h: 140%; height: 420px; }
     .bento-stl .box.stl-website   { --img-h: 140%; height: 460px; }
 }
