@@ -2277,7 +2277,7 @@ a.contact-btn:hover {
     top: 18px;
     bottom: 18px;
     right: 3px;
-    width: 2px;
+    width: 3px;
     z-index: 2;
     pointer-events: none;
 }

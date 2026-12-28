@@ -1,11 +1,14 @@
 // Website box on the St. Laurence page.
 // It scrolls by itself (see "stl-page-scroll" in styles.css). Click or hold to pause it,
-// drag to move it, and it carries on from the same spot after 6 seconds of inactivity.
+// drag to move it, and it carries on from the same spot after 5 seconds of inactivity.
+// Letting go mid drag gives it a short glide.
 document.addEventListener('DOMContentLoaded', () => {
-    const IDLE_MS = 6000;
+    const IDLE_MS = 5000;
     const HOLD_MS = 180;     // touch: how long a press counts as a hold, not a page swipe
     const RAMP_MS = 900;     // ease back up to normal speed
     const TAP_SLOP = 8;
+    const GLIDE_MS = 200;    // how quickly the glide fades out
+    const GLIDE_MAX = 1.4;   // fastest glide, in px per ms
 
     const box = document.querySelector('.stl-website');
     if (!box) return;
@@ -42,11 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
         list.forEach(a => { a.currentTime = (lap + t) * duration; });
     };
 
-    let paused = false, idleTimer, rampFrame;
+    let paused = false, idleTimer, rampFrame, glideFrame;
 
     const pause = () => {
         clearTimeout(idleTimer);
         cancelAnimationFrame(rampFrame);
+        cancelAnimationFrame(glideFrame);
         paused = true;
         const list = anims();
         const now = list.length ? list[0].currentTime : 0;
@@ -70,6 +74,23 @@ document.addEventListener('DOMContentLoaded', () => {
         idleTimer = setTimeout(resume, IDLE_MS);
     };
 
+    // Short slide after letting go of a drag. speed is in px per ms, positive = down the page
+    const glide = speed => {
+        let v = Math.max(-GLIDE_MAX, Math.min(GLIDE_MAX, speed));
+        let p = position();
+        let last = performance.now();
+        const step = time => {
+            const dt = Math.max(0, time - last);
+            last = time;
+            const fade = Math.exp(-dt / GLIDE_MS);
+            p = Math.min(1, Math.max(0, p + v * GLIDE_MS * (1 - fade) / travel()));
+            v *= fade;
+            moveTo(p);
+            if (Math.abs(v) > 0.01 && p > 0 && p < 1) glideFrame = requestAnimationFrame(step);
+        };
+        glideFrame = requestAnimationFrame(step);
+    };
+
     // Press, hold and drag
     let press = null, holdTimer;
 
@@ -78,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         press.active = true;
         press.fromY = press.y;
         press.fromP = position();
+        press.trail = [];
         box.classList.add('is-grabbing');
     };
     const release = () => {
@@ -101,13 +123,21 @@ document.addEventListener('DOMContentLoaded', () => {
     box.addEventListener('pointermove', e => {
         if (!press || e.pointerId !== press.id) return;
         press.y = e.clientY;
-        if (press.active) moveTo(press.fromP - (press.y - press.fromY) / travel());
+        if (!press.active) return;
+        moveTo(press.fromP - (press.y - press.fromY) / travel());
+        press.trail.push({ y: press.y, t: e.timeStamp });
+        while (e.timeStamp - press.trail[0].t > 100) press.trail.shift();
     });
     box.addEventListener('pointerup', e => {
         if (!press || e.pointerId !== press.id) return;
         const still = Math.hypot(e.clientX - press.startX, e.clientY - press.startY) < TAP_SLOP;
         if (!press.active && still) grab();   // quick tap
+        // Speed over the last moments of the drag; none if they stopped before letting go
+        const trail = press.trail || [];
+        const first = trail[0], end = trail[trail.length - 1];
+        const moving = !still && trail.length > 1 && end.t > first.t && e.timeStamp - end.t < 60;
         release();
+        if (moving && !reduced.matches) glide((first.y - end.y) / (end.t - first.t));
     });
     ['pointercancel', 'lostpointercapture'].forEach(type => box.addEventListener(type, e => {
         if (press && e.pointerId === press.id) release();
