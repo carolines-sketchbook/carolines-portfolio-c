@@ -2234,7 +2234,7 @@ a.contact-btn:hover {
 }
 
 /* Website design: slow auto scroll from top to bottom and back.
-   Starts when the box is revealed, pauses on hover. */
+   Starts when the box is revealed. */
 .bento-stl .box.stl-website { height: var(--view-h, 700px); }
 .bento-stl .box.stl-website .parallax-img {
     height: auto;
@@ -2242,9 +2242,6 @@ a.contact-btn:hover {
     animation: stl-page-scroll 30s linear infinite alternate paused;
 }
 .bento-stl .box.stl-website.reveal--visible .parallax-img { animation-play-state: running; }
-@media (hover: hover) and (pointer: fine) {
-    .bento-stl .box.stl-website:hover .parallax-img { animation-play-state: paused; }
-}
 @keyframes stl-page-scroll {
     /* Rest, ease in, hold one constant speed, ease out, rest.
        The curves and the 4.878% stops are matched so speed never jumps. */
