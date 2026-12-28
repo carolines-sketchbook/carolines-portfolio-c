@@ -52,7 +52,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Images — desktop only
     grid.querySelectorAll('img.parallax-img').forEach(img => {
-        if (img.closest('.stl-website')) return; // draggable, see website-scroll.js
+        // Draggable box: website-scroll.js decides what counts as a click
+        const dragBox = img.closest('.stl-website');
+        if (dragBox) {
+            dragBox.addEventListener('website-open', () => {
+                if (isDesktop()) openImg(img.src, img.alt);
+            });
+            return;
+        }
         if (isDesktop()) {
             img.style.cursor = 'pointer';
             img.addEventListener('click', () => openImg(img.dataset.lightboxSrc || img.src, img.alt));
