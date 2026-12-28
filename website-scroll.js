@@ -1,12 +1,13 @@
 // Website box on the St. Laurence page.
 // It scrolls by itself (see "stl-page-scroll" in styles.css). Click to open it large (on phones a
 // tap pauses it), hold to pause it, drag to move it, and it carries on from the same spot after 5 seconds of inactivity.
-// Letting go mid drag gives it a short glide.
+// Letting go mid drag gives it a short glide. Hovering slows it to a stop until the mouse leaves.
 document.addEventListener('DOMContentLoaded', () => {
     const IDLE_MS = 5000;
     const HOLD_MS = 180;     // touch: how long a press counts as a hold, not a page swipe
     const CLICK_MS = 350;    // a press longer than this is a hold, not a click
     const RAMP_MS = 900;     // ease back up to normal speed
+    const SLOW_MS = 1200;    // slide to a stop on hover
     const TAP_SLOP = 8;
     const GLIDE_MS = 200;    // how quickly the glide fades out
     const GLIDE_MAX = 1.4;   // fastest glide, in px per ms
@@ -46,7 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
         list.forEach(a => { a.currentTime = (lap + t) * duration; });
     };
 
-    let paused = false, gliding = false, idleTimer, rampFrame, glideFrame;
+    let paused = false, gliding = false, hovering = false, viewing = false;
+    let press = null, rate = 1, lastUse = -Infinity, idleTimer, rampFrame, glideFrame;
 
     const pause = () => {
         clearTimeout(idleTimer);
@@ -54,26 +56,42 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelAnimationFrame(glideFrame);
         gliding = false;
         paused = true;
+        rate = 0;
         const list = anims();
         const now = list.length ? list[0].currentTime : 0;
         list.forEach(a => { a.pause(); a.playbackRate = 1; a.currentTime = now; });
     };
-    const resume = () => {
-        paused = false;
-        if (reduced.matches) return;
+    // Change speed gradually (0 = stopped, 1 = normal), starting from the current speed
+    const rampTo = (target, ms, done) => {
+        cancelAnimationFrame(rampFrame);
         const list = anims();
-        list.forEach(a => { a.playbackRate = 0.01; a.play(); });
+        const from = rate;
         const start = performance.now();
-        const ramp = time => {
-            const k = Math.min(1, Math.max(0.01, (time - start) / RAMP_MS));
-            list.forEach(a => { a.playbackRate = k; });
-            if (k < 1) rampFrame = requestAnimationFrame(ramp);
+        const step = time => {
+            const k = Math.min(1, Math.max(0, (time - start) / ms));
+            rate = from + (target - from) * k;
+            list.forEach(a => { a.playbackRate = Math.max(0.01, rate); });
+            if (k < 1) rampFrame = requestAnimationFrame(step);
+            else if (done) done();
         };
-        rampFrame = requestAnimationFrame(ramp);
+        rampFrame = requestAnimationFrame(step);
+    };
+    const resume = () => {
+        if (reduced.matches) return;
+        if (paused) anims().forEach(a => { a.playbackRate = 0.01; a.play(); });
+        paused = false;
+        rampTo(1, RAMP_MS);
+    };
+    // Carry on once nobody is using it: not hovered, held or open large,
+    // and 5 seconds after the last click, drag or key press
+    const resumeWhenFree = () => {
+        clearTimeout(idleTimer);
+        if (hovering || press || viewing) return;
+        idleTimer = setTimeout(resume, Math.max(0, lastUse + IDLE_MS - performance.now()));
     };
     const waitThenResume = () => {
-        clearTimeout(idleTimer);
-        idleTimer = setTimeout(resume, IDLE_MS);
+        lastUse = performance.now();
+        resumeWhenFree();
     };
 
     // Short slide after letting go of a drag. speed is in px per ms, positive = down the page
@@ -98,12 +116,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // Opening is handled in lightbox.js. The box stays paused until the large view is closed.
     const open = () => {
         const opened = !box.dispatchEvent(new CustomEvent('website-open', { cancelable: true }));
-        if (opened) pause();
+        if (!opened) return;
+        viewing = true;
+        pause();
     };
-    box.addEventListener('website-close', waitThenResume);
+    box.addEventListener('website-close', () => {
+        viewing = false;
+        waitThenResume();
+    });
+
+    // Hover (mouse only)
+    box.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'touch') return;
+        hovering = true;
+        clearTimeout(idleTimer);
+        if (!paused && !reduced.matches) rampTo(0, SLOW_MS, pause);
+    });
+    box.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch') return;
+        hovering = false;
+        resumeWhenFree();
+    });
 
     // Press, hold and drag
-    let press = null, holdTimer;
+    let holdTimer;
 
     const grab = () => {
         pause();
