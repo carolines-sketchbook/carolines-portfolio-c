@@ -2254,3 +2254,16 @@ a.contact-btn:hover {
 @media (prefers-reduced-motion: reduce) {
     .bento-stl .box.stl-website .parallax-img { animation: none; transform: none !important; }
 }
+
+/* Corner glows over the animation. Screen blend adds light without dimming the gold lines */
+.bento-stl .box.stl-animation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        url("../assets/images/Project5/Rect_top_R.png") top right / 100% 100% no-repeat,
+        url("../assets/images/Project5/Rect_bot_L.png") bottom left / 100% 100% no-repeat;
+    mix-blend-mode: screen;
+}
