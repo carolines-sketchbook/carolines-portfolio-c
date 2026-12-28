@@ -2193,7 +2193,7 @@ a.contact-btn:hover {
 
 .bento-stl .box.stl-sketches { --img-h: 150%; --img-y: -95px; }
 .bento-stl .box.stl-icons    { --img-y: -20px; }
-.bento-stl .box.stl-giftbox  { --img-h: 118%; --img-y: -34px; height: 820px; }
+.bento-stl .box.stl-giftbox  { --img-w: 156%; --img-h: 171%; --img-y: -255px; height: 820px; }
 
 @media (max-width: 1300px) {
     .bento-stl .box.stl-sketches,
@@ -2201,8 +2201,8 @@ a.contact-btn:hover {
     .bento-stl .box.stl-pin,
     .bento-stl .box.stl-animation { height: 580px; }
     .bento-stl .box.stl-sketches  { --img-h: 135%; --img-y: -60px; }
-    /* Show the whole mockup, uncropped, with no parallax */
-    .bento-stl .box.stl-giftbox   { --img-h: 100%; --img-y: 0; height: auto; aspect-ratio: 3 / 2; }
+    /* Keep both gift boxes fully in view, with no parallax */
+    .bento-stl .box.stl-giftbox   { --img-w: 168%; --img-h: 168%; --img-y: -33.5%; height: auto; aspect-ratio: 3 / 2; }
     .bento-stl .box.stl-giftbox .parallax-img { transform: none !important; }
 }
 @media (max-width: 1100px) {
