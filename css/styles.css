@@ -2275,7 +2275,7 @@ a.contact-btn:hover {
 .corner-outline--flip {
     background:
         radial-gradient(circle at 0 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%),
-        radial-gradient(circle at 100% 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%);
+        radial-gradient(ellipse 108% 64% at 100% 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0));
 }
 
 /* Animation box outline: brightest at the top right, faint at the top left,
