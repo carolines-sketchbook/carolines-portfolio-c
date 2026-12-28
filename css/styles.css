@@ -2265,8 +2265,8 @@ a.contact-btn:hover {
     border-radius: inherit;
     pointer-events: none;
     background:
-        radial-gradient(circle at 100% 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%),
-        radial-gradient(circle at 0 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0) 50%);
+        radial-gradient(ellipse 125% 75% at 100% 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 155% 75% at 0 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
