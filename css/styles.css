@@ -2289,3 +2289,12 @@ a.contact-btn:hover {
         radial-gradient(ellipse 35% 35% at 0 0, rgba(210, 210, 210, 0.15), rgba(210, 210, 210, 0)),
         radial-gradient(ellipse 130% 60% at 0 100%, rgba(210, 210, 210, 0.26), rgba(210, 210, 210, 0));
 }
+
+/* Gift box outline: every corner is lit, with top left and bottom right the strongest */
+.stl-giftbox .corner-outline {
+    background:
+        radial-gradient(ellipse 120% 90% at 0 0, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 120% 90% at 100% 100%, rgba(210, 210, 210, 0.42), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 45% 50% at 100% 0, rgba(210, 210, 210, 0.2), rgba(210, 210, 210, 0)),
+        radial-gradient(ellipse 45% 50% at 0 100%, rgba(210, 210, 210, 0.2), rgba(210, 210, 210, 0));
+}
