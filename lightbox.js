@@ -52,6 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Images — desktop only
     grid.querySelectorAll('img.parallax-img').forEach(img => {
+        if (img.closest('.stl-website')) return; // draggable, see website-scroll.js
         if (isDesktop()) {
             img.style.cursor = 'pointer';
             img.addEventListener('click', () => openImg(img.dataset.lightboxSrc || img.src, img.alt));

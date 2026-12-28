@@ -2253,8 +2253,21 @@ a.contact-btn:hover {
     87%       { transform: translateY(calc((var(--view-h, 700px) - 100%) * 0.95122)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
     95%, 100% { transform: translateY(calc(var(--view-h, 700px) - 100%)); }
 }
+/* Draggable: see website-scroll.js */
+.bento-stl .box.stl-website {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.bento-stl .box.stl-website.is-grabbing { cursor: grabbing; }
+.bento-stl .box.stl-website:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 3px; }
+.bento-stl .box.stl-website .parallax-img { cursor: inherit; -webkit-user-drag: none; }
+/* Reduced motion: no auto scroll, but it can still be dragged */
 @media (prefers-reduced-motion: reduce) {
-    .bento-stl .box.stl-website .parallax-img { animation: none; transform: none !important; }
+    .bento-stl .box.stl-website .parallax-img,
+    .bento-stl .box.stl-website .stl-scrollbar span { animation-play-state: paused !important; }
 }
 
 /* Decorative scroll bar: the thumb uses the same timing as the page scroll above,
@@ -2263,8 +2276,8 @@ a.contact-btn:hover {
     position: absolute;
     top: 18px;
     bottom: 18px;
-    right: 7px;
-    width: 4px;
+    right: 3px;
+    width: 2px;
     z-index: 2;
     pointer-events: none;
 }
@@ -2283,9 +2296,6 @@ a.contact-btn:hover {
     13%       { transform: translateY(calc((var(--view-h, 700px) - 36px - 100%) * 0.04878)); animation-timing-function: linear; }
     87%       { transform: translateY(calc((var(--view-h, 700px) - 36px - 100%) * 0.95122)); animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1); }
     95%, 100% { transform: translateY(calc(var(--view-h, 700px) - 36px - 100%)); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .stl-scrollbar { display: none; }
 }
 
 /* 1px outline that is light grey at the top right and bottom left corners and
