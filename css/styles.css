@@ -2285,7 +2285,7 @@ a.contact-btn:hover {
     display: block;
     height: 18%;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.28);
     box-shadow: 0 0 3px rgba(0, 0, 0, 0.25);
     animation: stl-thumb-scroll 30s linear infinite alternate paused;
 }
