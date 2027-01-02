@@ -2153,6 +2153,20 @@ a.contact-btn:hover {
     cursor: default;
 }
 
+/* Zoomable image: click to zoom, drag to look around (see lightbox.js) */
+#lightbox:has(.is-zoomable) { overflow: hidden; }
+#lightbox-img.is-zoomable {
+    cursor: zoom-in;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    outline: none;
+}
+#lightbox.lightbox--keys #lightbox-img.is-zoomable:not(.is-zoomed):focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: -3px; }
+#lightbox-img.is-zoomed { cursor: grab; }
+#lightbox-img.is-zoomed.is-grabbing { cursor: grabbing; }
+
 /* Tall page viewer (website design): opens wide and scrolls inside */
 #lightbox-page {
     position: relative;
