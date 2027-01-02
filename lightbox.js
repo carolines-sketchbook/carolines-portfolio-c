@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Zoomable image (data-zoom on the page image): click to zoom in on that spot, click again to
     // zoom out. While zoomed in, drag to look around; it trails the pointer and slides on a little.
     // data-zoom="0.62 0.56" is how much of the width and height can be reached, so empty margins stay out of view.
-    const ZOOM = 3.4;
+    const ZOOM = 2.8;
     const EASE_MS = 110;     // how softly it catches up with the pointer
     const SLIDE_MS = 260;    // how far it carries on after letting go
     const SLIDE_MAX = 2.5;   // top speed for that slide, in px per ms
