@@ -2164,7 +2164,7 @@ a.contact-btn:hover {
     outline: none;
 }
 #lightbox.lightbox--keys #lightbox-img.is-zoomable:not(.is-zoomed):focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: -3px; }
-#lightbox-img.is-zoomed { cursor: grab; }
+#lightbox-img.is-zoomed { cursor: zoom-out; }
 #lightbox-img.is-zoomed.is-grabbing { cursor: grabbing; }
 
 /* Tall page viewer (website design): opens wide and scrolls inside */

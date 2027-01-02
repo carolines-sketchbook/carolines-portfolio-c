@@ -142,13 +142,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (view.s === goal.s) zoomTo(view.x, view.y, goal.s);   // catch it if it is still sliding
         zoomDrag.from = { ...goal };
         lbImg.setPointerCapture(e.pointerId);
-        lbImg.classList.add('is-grabbing');
     });
     lbImg.addEventListener('pointermove', e => {
         if (!zoomDrag || e.pointerId !== zoomDrag.id) return;
         const dx = e.clientX - zoomDrag.x, dy = e.clientY - zoomDrag.y;
         if (Math.hypot(dx, dy) >= DRAG_SLOP) zoomDragged = true;
         if (!zoomDrag.from || !zoomDragged) return;
+        lbImg.classList.add('is-grabbing');
         zoomTo(zoomDrag.from.x + dx, zoomDrag.from.y + dy, goal.s);
         const { trail } = zoomDrag;
         trail.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
