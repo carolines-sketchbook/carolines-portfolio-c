@@ -2228,8 +2228,8 @@ a.contact-btn:hover {
 
 .bento-stl .box.stl-sketches { --img-h: 150%; --img-y: -95px; }
 /* Landscape sheet: sized by width (contain) so every shield stays in view; black fills the rest */
-.bento-stl .box.stl-icons    { --img-w: 165%; --img-h: 100%; --img-y: 30px; background: #000; }
-.bento-stl .box.stl-icons .parallax-img { object-fit: contain; }
+.bento-stl .box.stl-icons    { --img-w: 148%; --img-h: 100%; --img-y: 30px; background: #000; }
+.bento-stl .box.stl-icons .parallax-img { object-fit: contain; left: calc((100% - var(--img-w)) / 2 + 0.64%); }
 /* Sized by height (contain) so it never zooms in on wide screens; black fills the sides */
 .bento-stl .box.stl-giftbox  { --img-w: 160%; --img-h: 1270px; --img-y: -190px; height: 820px; background: #000; }
 .bento-stl .box.stl-giftbox .parallax-img { object-fit: contain; }
