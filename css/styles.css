@@ -2228,7 +2228,7 @@ a.contact-btn:hover {
 
 .bento-stl .box.stl-sketches { --img-h: 150%; --img-y: -95px; }
 /* Landscape sheet: sized by width (contain) so every shield stays in view; black fills the rest */
-.bento-stl .box.stl-icons    { --img-w: 148%; --img-h: 100%; --img-y: 30px; background: #000; }
+.bento-stl .box.stl-icons    { --img-w: 148%; --img-h: 116%; --img-y: calc(-8% + 30px); background: #000; }
 .bento-stl .box.stl-icons .parallax-img { object-fit: contain; left: calc((100% - var(--img-w)) / 2 + 0.64%); }
 /* Sized by height (contain) so it never zooms in on wide screens; black fills the sides */
 .bento-stl .box.stl-giftbox  { --img-w: 160%; --img-h: 1270px; --img-y: -190px; height: 820px; background: #000; }
@@ -2254,7 +2254,7 @@ a.contact-btn:hover {
     .bento-stl .stl-website   { grid-column: 5 / span 2; grid-row: 6; }
     .bento-stl .box-project-7,
     .bento-stl .box-project-8 { grid-row: 7; }
-    .bento-stl .box.stl-icons     { --img-h: 130%; --img-y: -48px; height: 520px; }
+    .bento-stl .box.stl-icons     { --img-h: 154%; --img-y: calc(-27% + 30px); height: 520px; }
     .bento-stl .box.stl-pin,
     .bento-stl .box.stl-animation { --img-h: 130%; height: 420px; }
     .bento-stl .box.stl-laptop    { height: 600px; }
@@ -2265,7 +2265,7 @@ a.contact-btn:hover {
     .bento-stl .box-project-7,
     .bento-stl .box-project-8 { grid-row: auto; }
     .bento-stl .box.stl-sketches  { --img-w: 125%; --img-h: 140%; --img-y: -40px; height: 340px; }
-    .bento-stl .box.stl-icons     { --img-y: -21px; height: 340px; }
+    .bento-stl .box.stl-icons     { height: 340px; }
     .bento-stl .box.stl-pin       { --img-h: 150%; height: 300px; }
     .bento-stl .box.stl-animation { --img-h: 140%; height: 380px; }
     .bento-stl .box.stl-laptop    { --img-h: 140%; height: 420px; }
